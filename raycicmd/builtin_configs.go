@@ -13,6 +13,9 @@ var branchPipelineConfig = &config{
 		"builder":         "builder_queue_branch",
 		"builder-arm64":   "builder_queue_arm64_branch",
 		"builder-windows": "builder_queue_windows_branch",
+
+		// Experimental queue: Windows Server 2022.
+		"builder-windows-experimental": "builder_windows_experimental_queue_branch",
 	},
 
 	RunnerQueues: map[string]string{
@@ -31,8 +34,9 @@ var branchPipelineConfig = &config{
 		"release":        "release_queue_small",
 		"release-medium": "release_queue_medium",
 
-		// Experimental queue: one macOS 15 host, shared by branch and PR
-		// pipelines, for validating the macOS upgrade.
+		// Experimental queues, for validating OS upgrades: Windows Server
+		// 2022, and one macOS 15 host shared by branch and PR pipelines.
+		"windows-experimental":     "windows_experimental_queue_branch",
 		"macos-arm64-experimental": "macos-experimental-arm64",
 	},
 
@@ -65,6 +69,9 @@ func makePRPipelineConfig(name string) *config {
 			"builder":         "builder_queue_pr",
 			"builder-arm64":   "builder_queue_arm64_pr",
 			"builder-windows": "builder_queue_windows_pr",
+
+			// Experimental queue: Windows Server 2022.
+			"builder-windows-experimental": "builder_windows_experimental_queue_pr",
 		},
 
 		RunnerQueues: map[string]string{
@@ -82,8 +89,9 @@ func makePRPipelineConfig(name string) *config {
 
 			"medium-arm64": "runner_queue_arm64_medium_pr",
 
-			// Experimental queue: one macOS 15 host, shared by branch and PR
-			// pipelines, for validating the macOS upgrade.
+			// Experimental queues, for validating OS upgrades: Windows Server
+			// 2022, and one macOS 15 host shared by branch and PR pipelines.
+			"windows-experimental":     "windows_experimental_queue_pr",
 			"macos-arm64-experimental": "macos-experimental-arm64",
 		},
 
