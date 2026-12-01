@@ -1,14 +1,15 @@
 group: macos
 sort_key: "~macos"
 steps:
-  - block: "Run Apple Silicon MacOS Tests"
-    key: "macos-apple-silicon-block"
-    depends_on: ~
-
   - name: ":macos: apple silicon macos example"
     tags: always
     job_env: MACOS
-    instance_type: macos-arm64
-    depends_on: "macos-apple-silicon-block"
+    instance_type: macos-arm64-experimental
     commands:
       - echo "Hello, MacOS arm64!"
+      - sw_vers
+      - uname -a
+      - tail -n 5 /tmp/userdata.log || true
+      - java -version || true
+      - brew --version || true
+      - xcode-select -p && clang --version || true
