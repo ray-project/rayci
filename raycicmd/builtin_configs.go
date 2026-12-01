@@ -30,6 +30,10 @@ var branchPipelineConfig = &config{
 		"medium-arm64":   "runner_queue_arm64_medium_branch",
 		"release":        "release_queue_small",
 		"release-medium": "release_queue_medium",
+
+		// Experimental queue: one macOS 15 host, shared by branch and PR
+		// pipelines, for validating the macOS upgrade.
+		"macos-arm64-experimental": "macos-experimental-arm64",
 	},
 
 	Env: map[string]string{
@@ -77,6 +81,10 @@ func makePRPipelineConfig(name string) *config {
 			"macos-arm64":    "macos-pr-arm64",
 
 			"medium-arm64": "runner_queue_arm64_medium_pr",
+
+			// Experimental queue: one macOS 15 host, shared by branch and PR
+			// pipelines, for validating the macOS upgrade.
+			"macos-arm64-experimental": "macos-experimental-arm64",
 		},
 
 		BuilderPriority: 1,
